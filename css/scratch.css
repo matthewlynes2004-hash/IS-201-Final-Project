@@ -1,0 +1,158 @@
+
+/* GENERAL PAGE STYLING */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eaf0f5;
+    color: #263746;
+    line-height: 1.7;
+}
+
+/* HEADER */
+header {
+    background-color: #10263d;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 19px;
+    color: #d7e0e8;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #193c59;
+    text-align: center;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e4b45e;
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* CONTENT DIVISIONS */
+.content-box {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.content-box h2 {
+    color: #193c59;
+    border-bottom: 3px solid #d7a64b;
+    padding-bottom: 10px;
+}
+
+/* IMAGES */
+.aviation-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.image-small {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+    display: block;
+    margin: 20px auto;
+}
+
+/* LISTS */
+ul, ol {
+    padding-left: 30px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* VIDEO */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.video-container iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: none;
+}
+
+/* TABLEAU */
+.tableau-container {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+/* LINKS */
+a {
+    color: #23618c;
+}
+
+a:hover {
+    color: #d49b52;
+}
+
+/* FOOTER */
+footer {
+    background-color: #10263d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 650px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+
+    .content-box {
+        padding: 20px;
+    }
+}

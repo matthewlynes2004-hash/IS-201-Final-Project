@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Career Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eef2f6;
+            color: #172b4d;
+        }
+
+        header {
+            background-color: #10243e;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        nav {
+            background-color: #d6a84b;
+            padding: 13px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #10243e;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            background-color: #d6a84b;
+            color: #10243e;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #bd9138;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eef2f6;
+            border-left: 5px solid #d6a84b;
+            border-radius: 6px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Aviation Career Explorer</h1>
+    <p>Discover aviation careers that match your interests and goals.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="scratch.html">Aviation Page</a>
+</nav>
+
+<main>
+    <h2>Find Your Aviation Career Path</h2>
+
+    <p>
+        Aviation offers many career opportunities beyond becoming an airline pilot.
+        Answer the questions below to explore careers that may fit your interests.
+    </p>
+
+    <label for="interest">What interests you most about aviation?</label>
+    <select id="interest">
+        <option value="flying">Flying and operating aircraft</option>
+        <option value="business">Business and management</option>
+        <option value="mechanics">Aircraft mechanics and engineering</option>
+        <option value="technology">Technology and innovation</option>
+        <option value="travel">Travel and working with people</option>
+    </select>
+
+    <label for="schedule">What type of work schedule sounds best?</label>
+    <select id="schedule">
+        <option value="flexible">Flexible or independent schedule</option>
+        <option value="structured">Consistent and structured schedule</option>
+        <option value="travel">A schedule involving frequent travel</option>
+    </select>
+
+    <label for="priority">What is your biggest career priority?</label>
+    <select id="priority">
+        <option value="income">High income potential</option>
+        <option value="lifestyle">Work-life balance</option>
+        <option value="adventure">Adventure and excitement</option>
+        <option value="leadership">Leadership and advancement</option>
+    </select>
+
+    <button onclick="findCareer()">Explore My Career Options</button>
+
+    <div id="results">
+        <h2>Your Suggested Aviation Careers</h2>
+        <div id="careerOutput"></div>
+    </div>
+</main>
+
+<script>
+    function findCareer() {
+        const interest = document.getElementById("interest").value;
+        const schedule = document.getElementById("schedule").value;
+        const priority = document.getElementById("priority").value;
+
+        let careers = [];
+
+        if (interest === "flying") {
+            careers.push("Flight Instructor", "Corporate Pilot", "Charter Pilot");
+        } else if (interest === "business") {
+            careers.push("Airport Operations Manager", "Aviation Business Owner", "Airline Management");
+        } else if (interest === "mechanics") {
+            careers.push("Aircraft Maintenance Technician", "Aerospace Engineer");
+        } else if (interest === "technology") {
+            careers.push("Aviation Systems Specialist", "Air Traffic Systems Technologist");
+        } else if (interest === "travel") {
+            careers.push("Corporate Pilot", "Flight Operations Coordinator", "Airline Operations Manager");
+        }
+
+        if (schedule === "flexible") {
+            careers.push("Independent Flight Instructor");
+        } else if (schedule === "travel") {
+            careers.push("Corporate Aviation Professional");
+        }
+
+        if (priority === "income") {
+            careers.push("Experienced Corporate Pilot", "Aviation Business Owner");
+        } else if (priority === "leadership") {
+            careers.push("Airport Director", "Aviation Operations Manager");
+        }
+
+        const uniqueCareers = [...new Set(careers)];
+
+        document.getElementById("careerOutput").innerHTML =
+            "<p>Based on your answers, consider exploring these careers:</p><ul>" +
+            uniqueCareers.map(career => "<li>" + career + "</li>").join("") +
+            "</ul><p>These are starting points for research, not guarantees of career fit or income.</p>";
+
+        document.getElementById("results").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
