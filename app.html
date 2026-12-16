@@ -79,6 +79,27 @@
             border-radius: 6px;
             display: none;
         }
+        button.secondary {
+    background-color: white;
+    border: 2px solid #d6a84b;
+    margin-left: 10px;
+}
+.career-card {
+    background: white;
+    padding: 15px 18px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+.career-card h3 { margin: 0 0 8px; }
+.match {
+    font-size: 14px;
+    background: #f3e3bb;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+}
+.bar { height: 8px; background: #dde3ea; border-radius: 4px; }
+.fill { height: 8px; background: #d6a84b; border-radius: 4px; }
     </style>
 </head>
 
@@ -128,6 +149,7 @@
     </select>
 
     <button onclick="findCareer()">Explore My Career Options</button>
+<button class="secondary" onclick="resetApp()">Start Over</button>
 
     <div id="results">
         <h2>Your Suggested Aviation Careers</h2>
@@ -136,45 +158,59 @@
 </main>
 
 <script>
+    const careers = [
+        { name: "Flight Instructor", about: "Teach student pilots in the airplane and the classroom.", next: "Earn commercial and flight instructor (CFI) certificates.", interest: ["flying"], schedule: ["flexible", "structured"], priority: ["lifestyle", "leadership"] },
+        { name: "Corporate Pilot", about: "Fly business travelers on private or company aircraft.", next: "Build flight hours and add instrument and commercial ratings.", interest: ["flying", "travel"], schedule: ["travel", "flexible"], priority: ["income", "adventure"] },
+        { name: "Charter Pilot", about: "Fly on-demand trips for passengers and cargo.", next: "Build flight hours and earn commercial and instrument ratings.", interest: ["flying", "travel"], schedule: ["travel", "flexible"], priority: ["adventure", "income"] },
+        { name: "Aerial Survey Pilot", about: "Fly mapping, inspection, and observation missions.", next: "Earn a commercial certificate and build low-altitude flying experience.", interest: ["flying", "technology"], schedule: ["flexible", "travel"], priority: ["adventure"] },
+        { name: "Airport Operations Manager", about: "Keep an airport safe, compliant, and running smoothly.", next: "Study aviation or business management and seek an airport internship.", interest: ["business"], schedule: ["structured"], priority: ["leadership", "lifestyle"] },
+        { name: "Aviation Business Owner", about: "Start or run a flight school, charter company, or aviation service.", next: "Learn business fundamentals and gain industry experience first.", interest: ["business"], schedule: ["flexible"], priority: ["income", "leadership"] },
+        { name: "Airline Operations Manager", about: "Coordinate crews, schedules, and flights for an airline.", next: "Pursue a business or aviation management degree.", interest: ["business", "travel"], schedule: ["structured", "travel"], priority: ["leadership", "income"] },
+        { name: "Aircraft Maintenance Technician", about: "Inspect, repair, and certify aircraft as airworthy.", next: "Train for the FAA Airframe and Powerplant (A&P) certificate.", interest: ["mechanics"], schedule: ["structured"], priority: ["lifestyle", "income"] },
+        { name: "Aerospace Engineer", about: "Design and test aircraft, systems, and components.", next: "Earn an engineering degree.", interest: ["mechanics", "technology"], schedule: ["structured"], priority: ["income", "adventure"] },
+        { name: "Aviation Systems Specialist", about: "Support the software and data systems that run aviation operations.", next: "Study information systems or computer science and learn aviation basics.", interest: ["technology"], schedule: ["structured", "flexible"], priority: ["lifestyle", "income"] },
+        { name: "Flight Operations Coordinator", about: "Plan flights, track weather, and support pilots from the ground.", next: "Look into flight dispatcher training and FAA certification.", interest: ["travel", "business"], schedule: ["structured"], priority: ["lifestyle", "leadership"] }
+    ];
+
+    function rankCareers(a) {
+        return careers
+            .map(c => {
+                const hits = [c.interest.includes(a.interest), c.schedule.includes(a.schedule), c.priority.includes(a.priority)];
+                return { c: c, score: hits.filter(Boolean).length };
+            })
+            .filter(r => r.score > 0)
+            .sort((x, y) => y.score - x.score)
+            .slice(0, 4);
+    }
+
     function findCareer() {
-        const interest = document.getElementById("interest").value;
-        const schedule = document.getElementById("schedule").value;
-        const priority = document.getElementById("priority").value;
-
-        let careers = [];
-
-        if (interest === "flying") {
-            careers.push("Flight Instructor", "Corporate Pilot", "Charter Pilot");
-        } else if (interest === "business") {
-            careers.push("Airport Operations Manager", "Aviation Business Owner", "Airline Management");
-        } else if (interest === "mechanics") {
-            careers.push("Aircraft Maintenance Technician", "Aerospace Engineer");
-        } else if (interest === "technology") {
-            careers.push("Aviation Systems Specialist", "Air Traffic Systems Technologist");
-        } else if (interest === "travel") {
-            careers.push("Corporate Pilot", "Flight Operations Coordinator", "Airline Operations Manager");
-        }
-
-        if (schedule === "flexible") {
-            careers.push("Independent Flight Instructor");
-        } else if (schedule === "travel") {
-            careers.push("Corporate Aviation Professional");
-        }
-
-        if (priority === "income") {
-            careers.push("Experienced Corporate Pilot", "Aviation Business Owner");
-        } else if (priority === "leadership") {
-            careers.push("Airport Director", "Aviation Operations Manager");
-        }
-
-        const uniqueCareers = [...new Set(careers)];
+        const answers = {
+            interest: document.getElementById("interest").value,
+            schedule: document.getElementById("schedule").value,
+            priority: document.getElementById("priority").value
+        };
+        const top = rankCareers(answers);
 
         document.getElementById("careerOutput").innerHTML =
-            "<p>Based on your answers, consider exploring these careers:</p><ul>" +
-            uniqueCareers.map(career => "<li>" + career + "</li>").join("") +
-            "</ul><p>These are starting points for research, not guarantees of career fit or income.</p>";
+            "<p>Here are your best matches:</p>" +
+            top.map(r => {
+                const pct = Math.round(r.score / 3 * 100);
+                return '<div class="career-card"><h3>' + r.c.name +
+                    ' <span class="match">' + pct + '% match</span></h3>' +
+                    '<div class="bar"><div class="fill" style="width:' + pct + '%"></div></div>' +
+                    '<p>' + r.c.about + '</p>' +
+                    '<p><strong>Next step:</strong> ' + r.c.next + '</p></div>';
+            }).join("") +
+            "<p><em>These are starting points for research, not guarantees of career fit or income.</em></p>";
 
         document.getElementById("results").style.display = "block";
+    }
+
+    function resetApp() {
+        ["interest", "schedule", "priority"].forEach(id => {
+            document.getElementById(id).selectedIndex = 0;
+        });
+        document.getElementById("results").style.display = "none";
     }
 </script>
 
